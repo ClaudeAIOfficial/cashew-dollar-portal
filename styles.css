@@ -54,8 +54,11 @@ a {
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: white;
-  transition: opacity 0.75s ease, visibility 0.75s ease;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(201,255,59,.18), transparent 26%),
+    radial-gradient(circle at 50% 60%, rgba(255,106,42,.09), transparent 34%),
+    linear-gradient(180deg, #ffffff 0%, #faf7ef 100%);
+  transition: opacity 0.55s ease, visibility 0.55s ease;
 }
 
 #portal.is-gone {
@@ -66,30 +69,40 @@ a {
 
 #cashew-stage {
   position: relative;
-  width: min(76vw, 540px);
-  aspect-ratio: 1;
+  width: min(76vw, 580px);
+  will-change: transform, opacity, filter;
+  animation: floatCashew 4.8s ease-in-out infinite;
   transform-origin: 50% 50%;
-  will-change: transform, opacity;
+}
+
+#cashew-stage.entering {
+  animation: none;
+  transform: scale(14) rotate(7deg) translateY(-1.5vh);
+  opacity: 0;
+  filter: blur(3px);
+  transition:
+    transform 1.45s cubic-bezier(.16, 1, .3, 1),
+    opacity 1s ease,
+    filter 1.1s ease;
 }
 
 #cashew-image {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
   user-select: none;
-  filter: drop-shadow(0 30px 35px rgba(25, 63, 43, 0.16));
+  filter: drop-shadow(0 28px 28px rgba(25, 63, 43, 0.22));
 }
 
 #portal-glow {
   position: absolute;
-  inset: 18%;
+  inset: -8%;
   z-index: -1;
   border-radius: 50%;
-  background: rgba(201, 255, 59, 0.38);
-  filter: blur(55px);
-  opacity: 0;
+  background:
+    radial-gradient(circle, rgba(201,255,59,.42) 0%, rgba(201,255,59,.1) 40%, transparent 70%);
+  filter: blur(42px);
+  animation: glowPulse 4.8s ease-in-out infinite;
 }
 
 .portal-copy {
@@ -102,7 +115,14 @@ a {
   font-size: 13px;
   letter-spacing: 0.22em;
   white-space: nowrap;
-  animation: pulseText 1.7s infinite;
+  animation: pulseText 1.8s infinite;
+  transition: opacity .28s ease, transform .28s ease;
+}
+
+#portal.entering .portal-copy,
+#portal.entering .scroll-line {
+  opacity: 0;
+  transform: translateX(-50%) translateY(12px);
 }
 
 .mobile-hint {
@@ -117,17 +137,20 @@ a {
   background: var(--ink);
   animation: lineGrow 1.4s ease-in-out infinite;
   transform-origin: top;
+  transition: opacity .28s ease, transform .28s ease;
 }
 
 #site {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.55s ease 0.1s;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 #site.is-visible {
   opacity: 1;
   visibility: visible;
+  transform: translateY(0);
 }
 
 .nav {
@@ -309,17 +332,16 @@ h1 span {
   position: absolute;
   z-index: 2;
   width: min(48vw, 720px);
-  aspect-ratio: 1;
   right: -2vw;
   top: 50%;
   transform: translateY(-47%) rotate(-5deg);
+  will-change: transform;
 }
 
 .hero-object img {
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: contain;
-  mix-blend-mode: screen;
   filter: drop-shadow(0 45px 40px rgba(0,0,0,.38));
 }
 
@@ -594,7 +616,6 @@ h1 span {
   width: 100%;
   height: 270px;
   object-fit: contain;
-  background: white;
   border-radius: 12px;
 }
 
@@ -769,6 +790,16 @@ footer small {
 @keyframes lineGrow {
   0%, 100% { transform: scaleY(.2); opacity: .35; }
   50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes floatCashew {
+  0%, 100% { transform: translateY(0px) rotate(-2deg) scale(1); }
+  50% { transform: translateY(-14px) rotate(2deg) scale(1.02); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(.95); opacity: .8; }
+  50% { transform: scale(1.08); opacity: 1; }
 }
 
 @media (max-width: 900px) {
@@ -982,5 +1013,10 @@ footer small {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+
+  #cashew-stage.entering {
+    transform: scale(1);
+    opacity: 0;
   }
 }

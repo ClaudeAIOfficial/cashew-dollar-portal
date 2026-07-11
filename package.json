@@ -1,8 +1,5 @@
 {
-  "name": "cashew-dollar-portal",
+  "name": "cashew-dollar-portal-smooth",
   "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "start": "python3 -m http.server 3000"
-  }
+  "private": true
 }
