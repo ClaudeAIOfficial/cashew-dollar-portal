@@ -1,17 +1,10 @@
-# CASHEW Meme Website — Smooth Portal Version
+# CASHEW Interactive Portal
 
-This is the upgraded static version with:
+This version restores user-controlled scrolling:
 
-- a smoother intro animation
-- floating cashew start screen
-- transparent cropped cashew asset
-- one-scroll full transition into the site
+- every scroll advances or reverses the zoom
+- trackpad, mouse wheel, swipe, click and keyboard are supported
+- the cashew remains transparent and floating
+- lighting, gradients, shadows and hover depth were upgraded
 
-## Deploy
-Upload the full folder or ZIP to Vercel / Netlify / GitHub Pages.
-
-## Before launch
-Replace:
-
-- `PASTE_CONTRACT_ADDRESS`
-- placeholder social links
+Suggested Vercel project name: `cashew-dollar-portal-interactive`
