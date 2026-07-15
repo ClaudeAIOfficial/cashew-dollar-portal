@@ -1,210 +1,259 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f6f0df" />
-  <meta name="description" content="CASHEW — the nut wrapped in money." />
-  <title>CASHEW — Zoom Into The Nut</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#e7ece8" />
+  <meta name="description" content="CASHEW — transparent value in motion." />
+  <title>CASHEW — Transparent Value</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <div id="grain" aria-hidden="true"></div>
+<body class="is-loading">
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-lens" aria-hidden="true"></div>
 
-  <section id="portal" aria-label="Enter CASHEW">
-    <div class="portal-copy">
-      <span class="eyebrow">SCROLL TO ENTER</span>
-      <span class="mobile-hint">SWIPE OR TAP TO ENTER</span>
+  <div class="opening-intro" id="openingIntro" aria-label="Website opening animation">
+    <video class="opening-video" autoplay muted playsinline preload="auto">
+      <source src="assets/cashew-opening.mp4" type="video/mp4" />
+      Your browser does not support the opening video.
+    </video>
+    <div class="opening-overlay" aria-hidden="true"></div>
+    <div class="opening-glow" aria-hidden="true"></div>
+
+    <button class="intro-skip magnetic" type="button" data-skip-intro>SKIP INTRO</button>
+
+    <div class="opening-copy">
+      <p>CASHEW / GLASS ERA</p>
+      <h1>Transparent<br>Value.</h1>
+      <span>OPENING ANIMATION / 2026</span>
     </div>
 
-    <div id="cashew-stage" aria-hidden="true">
-      <div id="portal-glow"></div>
-      <img
-        id="cashew-image"
-        src="assets/cashew-float.png"
-        alt="A cashew wrapped in a US dollar bill"
-        draggable="false"
-      />
-    </div>
+    <div class="opening-progress" aria-hidden="true"><i></i></div>
+  </div>
 
-    <div class="scroll-line" aria-hidden="true"></div>
-  </section>
+  <header class="site-header">
+    <a class="brand magnetic" href="#top" aria-label="CASHEW home">
+      <span class="brand-image">
+        <img src="assets/cashew-glass-mark.png" alt="CASHEW glass logo" />
+      </span>
+      <span class="brand-name">CASHEW</span>
+    </a>
 
-  <main id="site" aria-hidden="true">
     <nav class="nav">
-      <a class="brand" href="#home">CASH<span>EW</span></a>
-
-      <div class="nav-links">
-        <a href="#lore">LORE</a>
-        <a href="#tokenomics">TOKENOMICS</a>
-        <a href="#memes">MEMES</a>
-      </div>
-
-      <a class="nav-buy" href="#buy">BUY $CASHEW</a>
+      <a href="#identity">Identity</a>
+      <a href="#film">Film</a>
+      <a href="#system">System</a>
+      <a href="#community">Community</a>
     </nav>
 
-    <section class="hero" id="home">
-      <div class="hero-bg-word">CASHEW</div>
+    <a class="header-buy magnetic liquid-button" href="https://gmgn.ai/?chain=robinhood" target="_blank" rel="noopener noreferrer">
+      <span>BUY CASHEW</span>
+      <b>↗</b>
+    </a>
+  </header>
 
-      <div class="hero-content">
-        <p class="kicker">THE FIRST NUT WITH LIQUIDITY</p>
-        <h1>
-          CASH<br />
-          <span>MEETS</span><br />
-          CASHEW.
-        </h1>
-        <p class="hero-copy">
-          A meme so simple it should have existed years ago.
-          One cashew. One dollar. Infinite upside.
-        </p>
+  <main id="top">
+    <section class="hero" aria-label="CASHEW glass hero">
+      <div class="hero-image" data-parallax="0.012"></div>
+      <div class="hero-caustic" aria-hidden="true"></div>
+      <div class="hero-shine" aria-hidden="true"></div>
 
-        <div class="hero-actions">
-          <a class="button button-primary" href="#buy">BUY THE NUT</a>
-          <button class="button button-secondary" id="copy-ca" type="button" data-ca="PASTE_CONTRACT_ADDRESS">
-            COPY CA
-          </button>
-        </div>
-      </div>
+      <div class="glass-bubble bubble-one" data-parallax="0.04"></div>
+      <div class="glass-bubble bubble-two" data-parallax="-0.025"></div>
+      <div class="glass-bubble bubble-three" data-parallax="0.018"></div>
 
-      <div class="hero-object">
-        <div class="sticker sticker-one">100% NUT</div>
-        <div class="sticker sticker-two">$ WRAPPED</div>
-        <img src="assets/cashew-float.png" alt="" />
-      </div>
-
-      <div class="ticker" aria-label="CASHEW ticker">
-        <div class="ticker-track">
-          <span>$CASHEW</span><i>•</i><span>THE MONEY NUT</span><i>•</i>
-          <span>$CASHEW</span><i>•</i><span>THE MONEY NUT</span><i>•</i>
-          <span>$CASHEW</span><i>•</i><span>THE MONEY NUT</span><i>•</i>
-          <span>$CASHEW</span><i>•</i><span>THE MONEY NUT</span><i>•</i>
-        </div>
-      </div>
-    </section>
-
-    <section class="lore section" id="lore">
-      <div class="section-label">01 / THE LORE</div>
-
-      <div class="lore-grid">
-        <h2>IT STARTED<br />WITH ONE NUT.</h2>
-
-        <div class="lore-card">
-          <p>
-            Wall Street had bulls. Crypto had dogs. The internet had frogs.
-            Nobody asked the obvious question:
-          </p>
-          <blockquote>“What if money was wrapped around a cashew?”</blockquote>
-          <p>
-            That question changed nothing — and somehow changed everything.
-            $CASHEW is the purest form of financial innovation:
-            a nut with a dollar around it.
-          </p>
-        </div>
-      </div>
-
-      <div class="nut-facts">
-        <article><strong>01</strong><span>CASHEW</span><small>THE ASSET</small></article>
-        <article><strong>01</strong><span>DOLLAR</span><small>THE WRAPPER</small></article>
-        <article><strong>∞</strong><span>MEMES</span><small>THE UTILITY</small></article>
-      </div>
-    </section>
-
-    <section class="tokenomics section" id="tokenomics">
-      <div class="section-label">02 / TOKENOMICS</div>
-      <h2>NUTONOMICS</h2>
-
-      <div class="token-grid">
-        <article class="token-card big">
-          <span class="token-number">1B</span>
-          <p>TOTAL SUPPLY</p>
-          <small>Enough nuts for everyone.</small>
-        </article>
-
-        <article class="token-card">
-          <span class="token-number">0%</span>
-          <p>TAX</p>
-          <small>No hidden shell fees.</small>
-        </article>
-
-        <article class="token-card">
-          <span class="token-number">100%</span>
-          <p>MEME</p>
-          <small>No fake utility promises.</small>
-        </article>
-
-        <article class="token-card wide">
-          <div>
-            <span class="token-number">LP</span>
-            <p>LOCKED / BURNED</p>
-          </div>
-          <div class="shell-meter">
-            <span></span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="memes section" id="memes">
-      <div class="section-label">03 / MEME LAB</div>
-      <div class="meme-head">
-        <h2>SPREAD<br />THE NUT.</h2>
-        <p>Screenshot it. Remix it. Make it worse. That is the whole point.</p>
-      </div>
-
-      <div class="meme-wall">
-        <div class="meme-card meme-a">
-          <img src="assets/cashew-float.png" alt="CASHEW meme" />
-          <strong>FIAT, BUT EDIBLE</strong>
-        </div>
-        <div class="meme-card meme-b">
-          <span class="huge">$</span>
-          <strong>CASHEW<br />RESERVE</strong>
-        </div>
-        <div class="meme-card meme-c">
-          <img src="assets/cashew-float.png" alt="CASHEW meme" />
-          <strong>GENERATIONS OF WEALTH</strong>
-        </div>
-        <div class="meme-card meme-d">
-          <span class="huge">🥜</span>
-          <strong>THE NUT STANDARD</strong>
-        </div>
-      </div>
-    </section>
-
-    <section class="buy section" id="buy">
-      <div class="buy-panel">
-        <span class="mini">THE MARKET IS NUTS.</span>
-        <h2>BUY<br />THE CASHEW.</h2>
+      <div class="hero-panel glass-panel reveal">
+        <p class="eyebrow">TRANSPARENT VALUE / 001</p>
+        <h1>Clear shell.<br><span>Heavy value.</span></h1>
         <p>
-          Replace the buttons below with your real trading and social links
-          before launch.
+          CASHEW has evolved into a liquid-glass asset: weightless, reflective and impossible to ignore.
         </p>
-        <div class="buy-actions">
-          <a class="button button-dark" href="#" aria-label="Buy CASHEW">BUY NOW</a>
-          <a class="button button-outline-dark" href="#" aria-label="Open X">FOLLOW ON X</a>
-          <a class="button button-outline-dark" href="#" aria-label="Open Telegram">TELEGRAM</a>
-        </div>
-        <div class="contract">
-          <span>CONTRACT</span>
-          <button id="copy-ca-bottom" type="button" data-ca="PASTE_CONTRACT_ADDRESS">
-            PASTE_CONTRACT_ADDRESS
+        <div class="hero-actions">
+          <a class="primary-action magnetic liquid-button" href="#identity">
+            <span>ENTER THE GLASS</span>
+            <b>↓</b>
+          </a>
+          <button class="copy-action magnetic" type="button" data-copy="CASHEW">
+            <span>COPY TICKER</span>
+            <strong>$CASHEW</strong>
           </button>
+        </div>
+      </div>
+
+      <div class="hero-index">
+        <span>CASHEW / GLASS ERA</span>
+        <span>2026</span>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="CASHEW ticker">
+      <div class="ticker-track">
+        <span>TRANSPARENT VALUE</span><i></i>
+        <span>LIQUID SHELL</span><i></i>
+        <span>$CASHEW</span><i></i>
+        <span>TRANSPARENT VALUE</span><i></i>
+        <span>LIQUID SHELL</span><i></i>
+        <span>$CASHEW</span><i></i>
+      </div>
+    </section>
+
+    <section class="identity section" id="identity">
+      <div class="section-head reveal">
+        <div class="section-number">01</div>
+        <p>THE NEW IDENTITY</p>
+      </div>
+
+      <div class="identity-grid">
+        <div class="identity-copy reveal">
+          <p class="micro-label">THE GLASS ERA</p>
+          <h2>Less noise.<br>More reflection.</h2>
+          <p class="lead">
+            The new CASHEW world is made from soft sage glass, polished light and financial detail.
+          </p>
+          <p class="body-copy">
+            Every surface feels clean and tactile. The shell floats, the light bends and the money wrap remains the unmistakable center of the identity.
+          </p>
+
+          <div class="identity-stats">
+            <div>
+              <strong data-counter="100">0</strong><span>%</span>
+              <p>transparent conviction</p>
+            </div>
+            <div>
+              <strong data-counter="01">0</strong>
+              <p>recognizable asset</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="object-stage reveal tilt-card">
+          <div class="stage-light"></div>
+          <img src="assets/cashew-glass-mark.png" alt="Glass CASHEW wrapped in a dollar bill" />
+          <div class="stage-reflection" aria-hidden="true"></div>
+          <div class="stage-caption">
+            <span>OBJECT 001</span>
+            <span>GLASS / USD</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <footer>
-      <a class="brand footer-brand" href="#home">CASH<span>EW</span></a>
-      <p>THE INTERNET'S MOST LIQUID NUT.</p>
-      <small>© 2026 CASHEW. MEMES ARE NOT FINANCIAL ADVICE.</small>
-    </footer>
+    <section class="film-section section" id="film">
+      <div class="section-head reveal">
+        <div class="section-number">02</div>
+        <p>CINEMATIC ARCHIVE</p>
+      </div>
+
+      <div class="film-shell reveal">
+        <div class="film-topline">
+          <span>CASHEW PICTURES</span>
+          <span>FILM 001</span>
+          <span>00:08</span>
+        </div>
+
+        <div class="film-stage">
+          <video class="cashew-film" poster="assets/cashew-film-poster.jpg" autoplay muted loop playsinline preload="metadata">
+            <source src="assets/cashew-film.mp4" type="video/mp4" />
+          </video>
+          <div class="film-glass" aria-hidden="true"></div>
+          <div class="film-copy">
+            <p>THE NUT THAT COMPOUNDS</p>
+            <h2>Original shell.<br><span>New surface.</span></h2>
+          </div>
+          <div class="film-controls">
+            <button type="button" class="film-control magnetic" data-film-play>
+              <b>Ⅱ</b><span>PAUSE</span>
+            </button>
+            <button type="button" class="film-control magnetic" data-film-sound>
+              <b>⌁</b><span>SOUND ON</span>
+            </button>
+          </div>
+          <button class="film-hit" type="button" aria-label="Play or pause film"></button>
+        </div>
+
+        <div class="film-bottomline">
+          <p>The first CASHEW film, preserved inside the new glass system.</p>
+          <a href="https://x.com/Cashewxyz_" target="_blank" rel="noopener noreferrer">WATCH ON X ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="system section" id="system">
+      <div class="section-head reveal">
+        <div class="section-number">03</div>
+        <p>THE VISUAL SYSTEM</p>
+      </div>
+
+      <div class="system-title reveal">
+        <p>BUILT FROM</p>
+        <h2>Light.<br>Glass.<br><span>Value.</span></h2>
+      </div>
+
+      <div class="system-grid">
+        <article class="system-card reveal tilt-card">
+          <div class="card-orb orb-clear"></div>
+          <span>01</span>
+          <h3>Transparent</h3>
+          <p>Soft translucency and controlled blur make every layer feel physical.</p>
+        </article>
+
+        <article class="system-card reveal tilt-card">
+          <div class="card-orb orb-sage"></div>
+          <span>02</span>
+          <h3>Reflective</h3>
+          <p>Highlights move across surfaces as the cursor and page move.</p>
+        </article>
+
+        <article class="system-card reveal tilt-card">
+          <div class="card-orb orb-money"></div>
+          <span>03</span>
+          <h3>Valuable</h3>
+          <p>The dollar wrap stays sharp while the shell becomes almost weightless.</p>
+        </article>
+      </div>
+
+      <div class="manifesto reveal">
+        <p>YOU CAN SEE THROUGH THE SHELL.</p>
+        <p class="outline">YOU CANNOT SEE PAST THE VALUE.</p>
+      </div>
+    </section>
+
+    <section class="community section" id="community">
+      <div class="community-light" aria-hidden="true"></div>
+      <div class="community-art" data-parallax="0.008"></div>
+      <div class="community-panel glass-panel reveal">
+        <img src="assets/cashew-glass-mark.png" alt="CASHEW glass mark" />
+        <p class="eyebrow">JOIN THE GLASS ERA</p>
+        <h2>Enter the<br>reflection.</h2>
+        <p>Follow the story, collect the visual identity and buy CASHEW on Robinhood Chain.</p>
+
+        <div class="community-actions">
+          <a class="community-link magnetic" href="https://x.com/Cashewxyz_" target="_blank" rel="noopener noreferrer">
+            <span>X / TWITTER</span><b>↗</b>
+          </a>
+          <a class="community-link buy magnetic liquid-button" href="https://gmgn.ai/?chain=robinhood" target="_blank" rel="noopener noreferrer">
+            <span>BUY CASHEW</span><b>↗</b>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <div id="toast" role="status" aria-live="polite">COPIED</div>
+  <footer>
+    <div class="footer-word">CASHEW</div>
+    <div class="footer-row">
+      <span>© 2026 CASHEW</span>
+      <span>TRANSPARENT VALUE</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
 
+  <div class="toast" role="status" aria-live="polite">Ticker copied</div>
   <script src="script.js"></script>
 </body>
 </html>

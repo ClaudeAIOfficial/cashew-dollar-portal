@@ -1,155 +1,194 @@
-(() => {
-  const portal = document.querySelector("#portal");
-  const stage = document.querySelector("#cashew-stage");
-  const glow = document.querySelector("#portal-glow");
-  const site = document.querySelector("#site");
-  const toast = document.querySelector("#toast");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const heroObject = document.querySelector(".hero-object");
+document.body.classList.add("is-loading");
+document.body.classList.add("intro-lock");
 
-  let targetProgress = 0;
-  let currentProgress = 0;
-  let entered = false;
-  let touchY = 0;
-  let rafId = null;
+const openingIntro = document.querySelector("#openingIntro");
+const openingVideo = document.querySelector(".opening-video");
+const openingProgress = document.querySelector(".opening-progress i");
+const skipIntroButton = document.querySelector("[data-skip-intro]");
 
-  document.body.classList.add("portal-open");
+let introClosed = false;
 
-  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-  const ease = (t) => 1 - Math.pow(1 - t, 3);
+function closeIntro() {
+  if (introClosed || !openingIntro) return;
+  introClosed = true;
+  openingIntro.classList.add("done");
+  document.body.classList.remove("is-loading");
+  document.body.classList.remove("intro-lock");
+  setTimeout(() => {
+    openingIntro.remove();
+  }, 900);
+}
 
-  function render() {
-    currentProgress += (targetProgress - currentProgress) * 0.105;
+window.addEventListener("load", () => {
+  if (!openingVideo) {
+    closeIntro();
+    return;
+  }
+  openingVideo.play().catch(() => {});
+});
 
-    const p = clamp(currentProgress, 0, 1);
-    const eased = ease(p);
+openingVideo?.addEventListener("timeupdate", () => {
+  if (!openingProgress || !openingVideo.duration) return;
+  const ratio = Math.max(0, Math.min(1, openingVideo.currentTime / openingVideo.duration));
+  openingProgress.style.transform = `scaleX(${ratio})`;
+});
 
-    // Smooth, user-controlled camera push into the floating cashew.
-    const scale = 1 + eased * 10.8;
-    const rotate = -2 + eased * 8;
-    const lift = -eased * 3.5;
-    const opacity = clamp(1 - Math.max(0, p - 0.76) / 0.24, 0, 1);
-    const blur = Math.max(0, (p - 0.82) * 22);
+openingVideo?.addEventListener("ended", closeIntro);
+openingVideo?.addEventListener("error", closeIntro);
+skipIntroButton?.addEventListener("click", closeIntro);
 
-    stage.style.transform =
-      `translate3d(0, ${lift}vh, 0) scale(${scale}) rotate(${rotate}deg)`;
-    stage.style.opacity = opacity;
-    stage.style.filter = `blur(${blur}px)`;
+// Safety fallback in case a browser blocks or fails to finish the video.
+setTimeout(closeIntro, 20000);
 
-    glow.style.opacity = clamp(0.55 + p * 0.9, 0, 1);
-    glow.style.transform = `scale(${1 + p * 2.5})`;
+const header = document.querySelector(".site-header");
+window.addEventListener("scroll", () => {
+  header?.classList.toggle("scrolled", window.scrollY > 32);
+}, { passive: true });
 
-    portal.style.setProperty("--portal-progress", p.toFixed(4));
+const reveals = document.querySelectorAll(".reveal");
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("visible");
+    revealObserver.unobserve(entry.target);
+  });
+}, { threshold: .13 });
+reveals.forEach((el) => revealObserver.observe(el));
 
-    if (p >= 0.985 && !entered) {
-      entered = true;
-      site.classList.add("is-visible");
-      site.setAttribute("aria-hidden", "false");
-      document.body.classList.remove("portal-open");
+const counters = document.querySelectorAll("[data-counter]");
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const end = Number(el.dataset.counter || 0);
+    const start = performance.now();
+    const duration = 1300;
+    const update = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = String(Math.floor(end * eased)).padStart(end < 10 ? 2 : 1, "0");
+      if (progress < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: .55 });
+counters.forEach((el) => counterObserver.observe(el));
 
-      window.setTimeout(() => {
-        portal.classList.add("is-gone");
-        window.scrollTo({ top: 0, behavior: "auto" });
-      }, reduceMotion ? 0 : 170);
-    }
+let targetX = 0;
+let targetY = 0;
+let smoothX = 0;
+let smoothY = 0;
+const parallax = document.querySelectorAll("[data-parallax]");
+const lens = document.querySelector(".cursor-lens");
 
-    if (!entered && Math.abs(targetProgress - currentProgress) > 0.0005) {
-      rafId = requestAnimationFrame(render);
-    } else {
-      rafId = null;
-    }
+window.addEventListener("pointermove", (event) => {
+  targetX = event.clientX;
+  targetY = event.clientY;
+});
+
+function pointerLoop() {
+  smoothX += (targetX - smoothX) * .12;
+  smoothY += (targetY - smoothY) * .12;
+
+  if (lens) {
+    lens.style.transform = `translate(${smoothX - 22}px, ${smoothY - 22}px)`;
   }
 
-  function setProgress(next) {
-    if (entered) return;
-    targetProgress = clamp(next, 0, 1);
+  const normalizedX = smoothX / innerWidth - .5;
+  const normalizedY = smoothY / innerHeight - .5;
 
-    if (reduceMotion && targetProgress > 0.2) {
-      targetProgress = 1;
-      currentProgress = 1;
-    }
+  parallax.forEach((el) => {
+    const depth = Number(el.dataset.parallax || 0);
+    const x = normalizedX * innerWidth * depth;
+    const y = normalizedY * innerHeight * depth;
+    const scale = el.classList.contains("hero-image") ? "scale(1.035)" :
+                  el.classList.contains("community-art") ? "scale(1.05)" : "";
+    el.style.transform = `${scale} translate3d(${x}px, ${y}px, 0)`;
+  });
 
-    if (!rafId) rafId = requestAnimationFrame(render);
+  requestAnimationFrame(pointerLoop);
+}
+pointerLoop();
+
+document.querySelectorAll("a, button, .tilt-card").forEach((el) => {
+  el.addEventListener("pointerenter", () => lens?.classList.add("active"));
+  el.addEventListener("pointerleave", () => lens?.classList.remove("active"));
+});
+
+document.querySelectorAll(".magnetic").forEach((el) => {
+  el.addEventListener("pointermove", (event) => {
+    const rect = el.getBoundingClientRect();
+    const x = event.clientX - rect.left - rect.width / 2;
+    const y = event.clientY - rect.top - rect.height / 2;
+    el.style.transform = `translate(${x * .09}px, ${y * .09}px)`;
+  });
+  el.addEventListener("pointerleave", () => {
+    el.style.transform = "";
+  });
+});
+
+document.querySelectorAll(".tilt-card").forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    card.style.transform = `perspective(1000px) rotateX(${-y * 7}deg) rotateY(${x * 9}deg) translateY(-5px)`;
+  });
+  card.addEventListener("pointerleave", () => {
+    card.style.transform = "";
+  });
+});
+
+const copyButton = document.querySelector("[data-copy]");
+const toast = document.querySelector(".toast");
+copyButton?.addEventListener("click", async () => {
+  const value = copyButton.dataset.copy || "CASHEW";
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch {
+    const helper = document.createElement("textarea");
+    helper.value = value;
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand("copy");
+    helper.remove();
   }
+  toast?.classList.add("show");
+  setTimeout(() => toast?.classList.remove("show"), 1500);
+});
 
-  function advance(delta) {
-    setProgress(targetProgress + delta);
-  }
+const video = document.querySelector(".cashew-film");
+const filmStage = document.querySelector(".film-stage");
+const playButton = document.querySelector("[data-film-play]");
+const soundButton = document.querySelector("[data-film-sound]");
+const filmHit = document.querySelector(".film-hit");
 
-  window.addEventListener("wheel", (event) => {
-    if (entered) return;
-    event.preventDefault();
+function syncPlayState() {
+  if (!video || !playButton || !filmStage) return;
+  const paused = video.paused;
+  filmStage.classList.toggle("is-paused", paused);
+  playButton.querySelector("b").textContent = paused ? "▶" : "Ⅱ";
+  playButton.querySelector("span").textContent = paused ? "PLAY" : "PAUSE";
+}
 
-    // Trackpads get smaller increments; mouse wheels still feel controlled.
-    const normalized = clamp(event.deltaY / 850, -0.09, 0.13);
-    advance(normalized);
-  }, { passive: false });
+function togglePlay() {
+  if (!video) return;
+  if (video.paused) video.play().catch(() => {});
+  else video.pause();
+  syncPlayState();
+}
 
-  portal.addEventListener("click", () => {
-    if (!entered) advance(0.11);
-  });
+playButton?.addEventListener("click", togglePlay);
+filmHit?.addEventListener("click", togglePlay);
+video?.addEventListener("play", syncPlayState);
+video?.addEventListener("pause", syncPlayState);
 
-  portal.addEventListener("touchstart", (event) => {
-    touchY = event.touches[0].clientY;
-  }, { passive: true });
+soundButton?.addEventListener("click", () => {
+  if (!video || !soundButton) return;
+  video.muted = !video.muted;
+  soundButton.querySelector("b").textContent = video.muted ? "⌁" : "◉";
+  soundButton.querySelector("span").textContent = video.muted ? "SOUND ON" : "SOUND OFF";
+});
 
-  portal.addEventListener("touchmove", (event) => {
-    if (entered) return;
-    event.preventDefault();
-
-    const nextY = event.touches[0].clientY;
-    const delta = touchY - nextY;
-    touchY = nextY;
-
-    advance(delta / 900);
-  }, { passive: false });
-
-  portal.addEventListener("touchend", () => {
-    if (targetProgress > 0.9) setProgress(1);
-  });
-
-  window.addEventListener("keydown", (event) => {
-    if (entered) return;
-
-    if (["ArrowDown", "PageDown", " ", "Enter"].includes(event.key)) {
-      event.preventDefault();
-      advance(0.13);
-    }
-
-    if (["ArrowUp", "PageUp", "Escape"].includes(event.key)) {
-      event.preventDefault();
-      advance(-0.13);
-    }
-  });
-
-  const showToast = (message = "COPIED") => {
-    toast.textContent = message;
-    toast.classList.add("show");
-    window.clearTimeout(showToast.timer);
-    showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 1600);
-  };
-
-  const copyContract = async (button) => {
-    const ca = button.dataset.ca || "PASTE_CONTRACT_ADDRESS";
-    try {
-      await navigator.clipboard.writeText(ca);
-      showToast("CONTRACT COPIED");
-    } catch {
-      showToast("COPY FAILED");
-    }
-  };
-
-  document.querySelectorAll("[data-ca]").forEach((button) => {
-    button.addEventListener("click", () => copyContract(button));
-  });
-
-  window.addEventListener("mousemove", (event) => {
-    if (!heroObject || window.innerWidth < 900 || reduceMotion) return;
-    const x = (event.clientX / window.innerWidth - 0.5) * 15;
-    const y = (event.clientY / window.innerHeight - 0.5) * 12;
-    heroObject.style.transform =
-      `translateY(calc(-47% + ${y}px)) translateX(${x}px) rotate(-5deg)`;
-  });
-
-  render();
-})();
+syncPlayState();
